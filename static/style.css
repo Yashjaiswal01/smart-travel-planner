@@ -1,0 +1,94 @@
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mukta;font-weight:800;font-display:swap;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+20B9,U+200C-200D,U+25CC}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+20B9,U+200C-200D,U+25CC}
+@font-face{font-family:Mukta;font-weight:800;font-display:swap;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+20B9,U+200C-200D,U+25CC}
+
+/* Colours come from Indian railway signs: yellow station boards, coach blue, signal lamps. */
+:root{--board:#ffd21f;--blue:#1b3a8f;--navy:#162a5c;--text:#1d2433;--soft:#566079;--line:#cfd6e6;--wash:#eef2fb;--go:#17693f;--stop:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--text);background:#fff}
+a,.link{color:var(--blue);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.2;color:var(--navy);text-wrap:balance}
+h1{font-size:2.1rem;font-weight:800;margin:0 0 .6rem}
+h2{font-size:1.35rem;font-weight:800;margin:2.2rem 0 .6rem}
+h3{font-size:1.1rem;font-weight:600;margin:1.6rem 0 .4rem}
+p{max-width:65ch;margin:.4rem 0 .9rem}
+small,.fine{color:var(--soft);font-size:.92rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:2}
+.bar{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;align-items:center;padding:.8rem max(1.2rem,calc(50vw - 34rem))}
+.bar a,.bar .link{color:#fff;text-decoration:none;font-weight:600}
+.bar a:hover,.bar .link:hover{text-decoration:underline}
+.bar :focus-visible{outline-color:var(--board)}
+.brand{font-weight:800!important;font-size:1.15rem}
+.bar nav{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;align-items:center}
+main{max-width:70.4rem;margin:0 auto;padding:2.2rem 1.2rem 5rem}
+.notice{background:var(--wash);border-left:5px solid var(--blue);padding:.7rem 1rem;max-width:none;margin-bottom:1.5rem}
+.link{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.danger{color:var(--stop);margin-top:1.5rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;font:600 1.0625rem/1.2 Mukta,sans-serif;border:0;padding:.8rem 1.4rem;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--navy)}
+
+/* Station board */
+.board{background:var(--board);color:#000;border:4px solid #000;border-radius:2.6rem;padding:1.3rem 2.4rem 1.1rem;text-align:center;align-self:start}
+.board .hi{font-size:2rem;font-weight:800;line-height:1.25}
+.board .en{font-size:2.5rem;font-weight:800;line-height:1.1;margin:0;color:#000}
+.board .msl{font-size:.95rem;margin-top:.5rem}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;padding:1.5rem 0 2rem}
+.hero h1{font-size:clamp(2rem,4.2vw,2.9rem)}
+.hero .board{align-self:center}
+.actions{display:flex;gap:1.3rem;align-items:center}
+.places{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem 2rem}
+.places span{color:var(--soft)}
+.narrow{max-width:25rem}
+label{display:block;font-weight:600}
+label small{display:block;font-weight:400}
+input:not([type=radio],[type=checkbox],[type=range]),select{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:#fff;padding:.55rem .7rem;margin-top:.2rem;border:1.5px solid #7d88a3;border-radius:4px;min-height:2.9rem}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:2rem}
+.stack{display:grid;gap:1.1rem;margin:1rem 0}.stack .btn{justify-self:start}.tight{gap:.7rem}
+fieldset{border:0;padding:0;margin:0 0 1.9rem;min-width:0}
+legend{font-weight:800;font-size:1.15rem;color:var(--navy);padding:0;margin-bottom:.5rem}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}
+.dests{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+.ticks{grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}
+.choice{display:flex;gap:.65rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:4px;padding:.7rem .85rem;font-weight:400;cursor:pointer}
+.choice:hover{border-color:var(--blue)}
+.choice:has(:checked){border-color:var(--blue);background:var(--wash);box-shadow:inset 0 0 0 1px var(--blue)}
+.choice input{width:1.1rem;height:1.1rem;margin:.28rem 0 0;accent-color:var(--blue);flex:none}
+.choice em{font-style:normal;color:var(--go);font-weight:600;margin-left:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.1rem 1.4rem;margin-bottom:2rem}
+
+.triphead{display:grid;grid-template-columns:minmax(17rem,auto) 1fr;gap:2.4rem;align-items:center}
+.lead{font-size:1.15rem}
+.verdict{font-weight:800;font-size:1.25rem}.ok{color:var(--go)}.over{color:var(--stop)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:3.5rem}
+.cols section>:first-child{margin-top:0}
+.triphead+.cols{margin-top:2.4rem}aside h2:first-child{margin-top:0}
+
+/* A day as a rail line: stops are stations */
+.line{list-style:none;margin:0;padding:0}
+.line li{display:grid;grid-template-columns:3.6rem 1fr;gap:3.3rem;position:relative;padding-bottom:1.4rem}
+.line li::before{content:"";position:absolute;left:4.75rem;top:.8rem;bottom:-.8rem;width:5px;background:var(--blue)}
+.line li:last-child::before{display:none}
+.line li::after{content:"";position:absolute;left:4.3rem;top:.3rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.time{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.time span{display:block;font-weight:400;color:var(--soft);line-height:1.2}
+.stop strong{font-size:1.12rem}.stop p{margin:.05rem 0 .2rem;color:var(--soft)}
+.stoplinks{display:flex;gap:1.2rem}
+
+.total{font-size:2.1rem;font-weight:800;color:var(--navy);margin:0;line-height:1.2}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:400}
+.costs th,.costs td{padding:.4rem 0;border-bottom:1px solid var(--line)}.costs td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.traits th{width:6rem;padding:.2rem 0}.traits div{height:.7rem;background:var(--blue)}
+.trips{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.trips a{display:grid;grid-template-columns:8rem 1fr auto;gap:.2rem 1rem;padding:.85rem .3rem;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.trips a:hover{background:var(--wash)}.trips b{color:var(--blue)}
+.bars thead th{color:var(--soft);padding-bottom:.3rem}
+.bars tbody th,.bars td{padding:.6rem .8rem .6rem 0;border-top:1px solid var(--line);vertical-align:middle;font-size:.95rem;line-height:1.35}
+.bars td:nth-child(2){width:58%}
+.b{display:inline-block;height:.7rem;min-width:2px;margin-right:.5rem}.plan{background:#93a5d6}.spent{background:var(--blue)}
+@media(max-width:52rem){.hero,.triphead,.cols{grid-template-columns:minmax(0,1fr);gap:1.8rem}.trips a{grid-template-columns:1fr auto}.trips a span:nth-child(2){grid-row:2;grid-column:1/-1}.bars td:nth-child(2) span{display:block}.board{justify-self:stretch}}

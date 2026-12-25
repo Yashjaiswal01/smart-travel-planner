@@ -1,0 +1,7 @@
+{% macro board(d, tag='h1') %}
+<div class="board">
+  <div lang="hi" class="hi">{{ d.name_hi }}</div>
+  <{{ tag }} class="en">{{ d.name }}</{{ tag }}>
+  <div class="msl">Mean sea level {{ d.altitude_m }} m</div>
+</div>
+{% endmacro %}

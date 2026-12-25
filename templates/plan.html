@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Plan a trip{% endblock %}
+{% block main %}
+<h1>You are a {{ kind.name|lower }}</h1>
+<p>{{ kind.text }} There is some {{ kind.runner_up|lower }} in you too. <a href="{{ url_for('quiz') }}">Retake the quiz</a></p>
+<form method="post" class="planform">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <fieldset><legend>Where to? Best matches first</legend>
+    <div class="choices dests">
+    {% for r in ranked %}{% set d = destinations[r.id] %}
+      <label class="choice"><input type="radio" name="destination" value="{{ r.id }}" required {% if (form.destination or ranked[0].id) == r.id %}checked{% endif %}>
+      <span><b>{{ d.name }}</b> <em>{{ (r.score*100)|round|int }}% match</em><br>{{ d.blurb }}</span></label>
+    {% endfor %}
+    </div>
+  </fieldset>
+  <div class="grid">
+    <label>Starting from <select name="origin">{% for o in origins %}<option {% if form.origin == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+    <label>First day <input type="date" name="start" required value="{{ form.start or today }}"></label>
+    <label>Days <input type="number" name="days" min="1" max="6" required value="{{ form.days or 3 }}"></label>
+    <label>Travellers <input type="number" name="travellers" min="1" max="8" required value="{{ form.travellers or 2 }}"></label>
+    <label>Total budget (₹) <input type="number" name="budget" min="0" max="10000000" step="1" required value="{{ form.budget or 30000 }}"></label>
+    <label>Style <select name="style">{% for s in styles %}<option value="{{ s }}" {% if (form.style or 'budget') == s %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+    <label>Pace <select name="pace">{% for s, n in paces.items() %}<option value="{{ s }}" {% if (form.pace or 'balanced') == s %}selected{% endif %}>{{ s|capitalize }}, up to {{ n }} stops a day</option>{% endfor %}</select></label>
+  </div>
+  <fieldset><legend>Anything you want more of on this trip? (optional)</legend>
+    <div class="choices ticks">
+    {% for t in traits %}<label class="choice"><input type="checkbox" name="interests" value="{{ t }}" {% if t in form.getlist('interests') %}checked{% endif %}><span>{{ t|capitalize }}</span></label>{% endfor %}
+    </div>
+  </fieldset>
+  <button class="btn">Create itinerary</button>
+</form>
+{% endblock %}

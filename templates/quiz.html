@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Your travel type{% endblock %}
+{% block main %}
+<h1>How do you like to travel?</h1>
+<p>Pick the answer closest to you. You can retake this any time.</p>
+<form method="post" class="quiz">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% for q, options in quiz %}{% set i = loop.index0 %}
+  <fieldset><legend>{{ q }}</legend>
+    <div class="choices">
+    {% for text, _ in options %}<label class="choice"><input type="radio" name="q{{ i }}" value="{{ loop.index0 }}" required {% if request.form.get('q%d' % i) == loop.index0|string %}checked{% endif %}><span>{{ text }}</span></label>{% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+  <button class="btn">See my travel type</button>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+<h1>{{ user.name }}'s trips</h1>
+<div class="cols">
+<section>
+  {% if trips %}
+  <ul class="trips">
+  {% for t in trips %}{% set over = t.estimate.total - t.params.budget %}
+    <li><a href="{{ url_for('trip', trip_id=t.id) }}"><b>{{ destinations[t.destination].name }}</b>
+      <span>{{ t.params.start|day }}, {{ t.params.days }} day{{ 's' if t.params.days != 1 }} for {{ t.params.travellers }}</span>
+      <span class="{{ 'over' if over > 0 else 'ok' }}">{% if t.actual %}Spent {{ t.actual.values()|sum|inr }}{% elif over > 0 %}{{ over|inr }} over{% else %}Fits budget{% endif %}</span></a></li>
+  {% endfor %}
+  </ul>
+  {% else %}<p>No trips yet. <a href="{{ url_for('plan') }}">Plan your first one</a>, and it will show up here.</p>{% endif %}
+
+  <h2>Planned against spent</h2>
+  {% if logged %}
+  <p>Across {{ logged }} finished trip{{ 's' if logged != 1 }}.</p>
+  <table class="bars">
+    <thead><tr><th scope="col">Category</th><th scope="col">Planned and spent</th><th scope="col">Next estimate</th></tr></thead>
+    {% for c, v in compare.items() %}<tr><th scope="row">{{ labels[c] }}</th>
+    <td><div class="b plan" style="width:{{ (v.planned/scale*68)|round(1) }}%"></div><span>{{ v.planned|inr }} planned</span><br>
+        <div class="b spent" style="width:{{ (v.spent/scale*68)|round(1) }}%"></div><span>{{ v.spent|inr }} spent</span></td>
+    <td>{% set pc = ((factors[c]-1)*100)|round|int %}{% if pc > 0 %}{{ pc }}% higher{% elif pc < 0 %}{{ -pc }}% lower{% else %}No change{% endif %}</td></tr>{% endfor %}
+  </table>
+  {% else %}<p>Open a finished trip and log what you spent. Your estimates then adjust to your own habits.</p>{% endif %}
+</section>
+<aside>
+  <h2>{{ kind.name }}</h2>
+  <p>{{ kind.text }}</p>
+  <table class="traits">{% for k, v in traits.items() %}<tr><th scope="row">{{ k|capitalize }}</th><td><div style="width:{{ (v*100)|round }}%"></div></td></tr>{% endfor %}</table>
+  <p>Best matches: {% for r in top %}{{ r.name }}{{ ', ' if not loop.last }}{% endfor %}. <a href="{{ url_for('quiz') }}">Retake the quiz</a></p>
+
+  <h2>What would it cost?</h2>
+  <form id="whatif" class="stack tight" data-url="{{ url_for('api_estimate') }}">
+    <label>Destination <select name="destination">{% for d in destinations.values() %}<option value="{{ d.id }}" {% if d.id == top[0].id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+    <label>Starting from <select name="origin">{% for o in origins %}<option>{{ o }}</option>{% endfor %}</select></label>
+    <label>Style <select name="style">{% for s in styles %}<option value="{{ s }}">{{ s|capitalize }}</option>{% endfor %}</select></label>
+    <label>First day <input type="date" name="start" value="{{ today }}" required></label>
+    <label><span>Days: <output>3</output></span> <input type="range" name="days" min="1" max="6" value="3"></label>
+    <label><span>Travellers: <output>2</output></span> <input type="range" name="travellers" min="1" max="8" value="2"></label>
+    <p class="total" id="cost" aria-live="polite">&nbsp;</p>
+    <p id="range">&nbsp;</p>
+  </form>
+</aside>
+</div>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

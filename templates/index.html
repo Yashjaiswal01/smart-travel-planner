@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from '_board.html' import board %}
+{% block main %}
+<section class="hero">
+  <div>
+    <h1>Tell us how you travel. Get a day-by-day plan that fits your budget.</h1>
+    <p>Six quick questions work out your travel type. Then pick a place, your dates and what you can spend.</p>
+    <p class="actions"><a class="btn" href="{{ url_for('register') }}">Create account</a> <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+  {{ board(destinations['varanasi'], 'div') }}
+</section>
+<section>
+  <h2>Ten places you can plan today</h2>
+  <ul class="places">
+  {% for d in destinations.values() %}<li><strong>{{ d.name }}</strong>, {{ d.state }}<br><span>{{ d.blurb }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

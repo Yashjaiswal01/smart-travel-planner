@@ -1,0 +1,57 @@
+{% extends 'base.html' %}{% from '_board.html' import board %}
+{% block title %}{{ d.name }}, {{ t.params.days }} days{% endblock %}
+{% block main %}
+{% set p = t.params %}{% set e = t.estimate %}
+<div class="triphead">
+  {{ board(d) }}
+  <div>
+    <p class="lead">{{ p.days }} day{{ 's' if p.days != 1 }} from {{ p.start|day }} for {{ p.travellers }}, starting in {{ p.origin }}. {{ p.style|capitalize }} style, {{ p.pace }} pace.</p>
+    <p class="verdict {{ 'over' if over > 0 else 'ok' }}">
+      {% if over > 0 %}About {{ over|inr }} over your {{ p.budget|inr }} budget{% else %}Fits your {{ p.budget|inr }} budget with about {{ (-over)|inr }} to spare{% endif %}</p>
+    {% if over > 0 %}
+      {% if options %}<p>To get back under:</p><ul>{% for o in options %}<li>{{ o.text }}: about {{ o.total|inr }} before entry fees</li>{% endfor %}</ul>
+      {% else %}<p>No cheaper style or shorter stay fits this budget. Try a closer destination or a higher budget.</p>{% endif %}
+    {% endif %}
+  </div>
+</div>
+<div class="cols">
+<section>
+  <h2>Itinerary</h2>
+  {% for day in t.plan %}
+  <h3>Day {{ loop.index }}</h3>
+  {% if day %}
+  <ol class="line">
+    {% for s in day %}
+    <li>
+      <div class="time">{{ s.start|clock }}<span>{{ s.end|clock }}</span></div>
+      <div class="stop">
+        <strong>{{ s.name }}</strong>
+        <p>{% if not loop.first %}{{ s.km_from_previous }} km from the last stop. {% endif %}{% if s.fee_inr %}About {{ s.fee_inr|inr }} each.{% else %}Free.{% endif %} Matches {{ s.tags|join(' and ') }}.</p>
+        <div class="stoplinks"><a href="https://www.google.com/maps/search/?api=1&amp;query={{ (s.name ~ ' ' ~ d.name)|urlencode }}" target="_blank" rel="noopener">Open map</a>
+        <form method="post" action="{{ url_for('swap', trip_id=t.id, place_id=s.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link" aria-label="Swap {{ s.name }}">Swap</button></form></div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p>Free day. Nothing else here fits your budget and time.</p>{% endif %}
+  {% endfor %}
+</section>
+<aside>
+  <h2>Estimated cost</h2>
+  <p class="total">{{ e.total|inr }}</p>
+  <p>Likely between {{ e.low|inr }} and {{ e.high|inr }} for everyone.</p>
+  <table class="costs">
+    {% for c in categories %}<tr><th scope="row">{{ labels[c] }}</th><td>{{ e.parts[c]|inr }}</td></tr>{% endfor %}
+  </table>
+  <p class="fine">Estimates come from a model trained on simulated trips. Check entry fees and opening days before you go.</p>
+  <h2 id="spending">What did you really spend?</h2>
+  <p>Log it after the trip and your next estimates will adjust.</p>
+  <form method="post" action="{{ url_for('spending', trip_id=t.id) }}" class="stack tight">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for c in categories %}<label>{{ labels[c] }} (₹) <input type="number" name="{{ c }}" min="0" max="10000000" step="1" value="{{ t.actual[c] if t.actual }}"></label>{% endfor %}
+    <button class="btn">Save spending</button>
+  </form>
+  <form method="post" action="{{ url_for('delete', trip_id=t.id) }}" onsubmit="return confirm('Delete this trip? This cannot be undone.')"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link danger">Delete trip</button></form>
+</aside>
+</div>
+{% endblock %}
