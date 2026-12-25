@@ -1,0 +1,11 @@
+id,name,name_hi,state,lat,lon,altitude_m,cost_level,peak_months,blurb
+jaipur,Jaipur,जयपुर,Rajasthan,26.9124,75.7873,431,1.00,10 11 12 1 2 3,Hill forts and palaces with some of the best bazaars in the north
+goa,Goa,गोवा,Goa,15.4909,73.8278,7,1.25,11 12 1 2,Beaches plus Portuguese-era churches and a long food list
+manali,Manali,मनाली,Himachal Pradesh,32.2432,77.1892,2050,1.05,4 5 6 12 1,Mountain valley base for snow and rafting
+varanasi,Varanasi,वाराणसी,Uttar Pradesh,25.3176,82.9739,81,0.85,10 11 12 1 2 3,Ghats and temples beside the Ganga
+munnar,Munnar,मुन्नार,Kerala,10.0889,77.0595,1600,1.00,9 10 11 12 1 2 3,Tea estates and cool-weather walks in the Western Ghats
+rishikesh,Rishikesh,ऋषिकेश,Uttarakhand,30.0869,78.2676,372,0.85,9 10 11 2 3 4 5,Yoga and river rafting where the Ganga leaves the hills
+udaipur,Udaipur,उदयपुर,Rajasthan,24.5854,73.7125,598,1.10,10 11 12 1 2 3,Lakes and palaces at an easy walking pace
+mumbai,Mumbai,मुंबई,Maharashtra,19.0760,72.8777,14,1.45,10 11 12 1 2,Street food and sea-facing city life
+hampi,Hampi,हम्पी,Karnataka,15.3350,76.4600,467,0.80,10 11 12 1 2,Ruins of the Vijayanagara capital among granite boulders
+darjeeling,Darjeeling,दार्जिलिंग,West Bengal,27.0410,88.2663,2042,0.95,3 4 5 10 11,Himalayan views with tea gardens and a toy train

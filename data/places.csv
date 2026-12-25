@@ -1,0 +1,121 @@
+destination,name,tags,fee_inr,hours,lat,lon,best_time
+jaipur,Amber Fort,culture adventure,100,2.5,26.9855,75.8513,morning
+jaipur,City Palace,culture,200,1.5,26.9258,75.8237,any
+jaipur,Hawa Mahal,culture,50,1,26.9239,75.8267,morning
+jaipur,Jantar Mantar,culture,50,1,26.9248,75.8246,any
+jaipur,Nahargarh Fort,culture nature,50,2,26.9373,75.8155,evening
+jaipur,Jaigarh Fort,culture adventure,150,1.5,26.9851,75.8456,any
+jaipur,Albert Hall Museum,culture,40,1.5,26.9118,75.8195,any
+jaipur,Johari Bazaar,shopping food,0,2,26.9207,75.8267,evening
+jaipur,Bapu Bazaar,shopping,0,1.5,26.9156,75.8220,any
+jaipur,Jal Mahal viewpoint,relax nature,0,0.5,26.9535,75.8462,any
+jaipur,Chokhi Dhani village,food culture,900,3,26.7670,75.8360,evening
+jaipur,Jhalana leopard safari,nature adventure,1300,3,26.8650,75.8270,morning
+goa,Baga Beach,relax adventure,0,2,15.5553,73.7517,any
+goa,Palolem Beach,relax nature,0,3,15.0100,74.0232,any
+goa,Fort Aguada,culture,50,1.5,15.4920,73.7737,evening
+goa,Basilica of Bom Jesus,culture,0,1,15.5009,73.9116,morning
+goa,Se Cathedral,culture,0,1,15.5039,73.9123,any
+goa,Fontainhas quarter walk,culture food,0,1.5,15.4967,73.8310,any
+goa,Anjuna flea market,shopping food,0,2,15.5736,73.7410,any
+goa,Dudhsagar Falls jeep trip,nature adventure,600,5,15.3144,74.3143,morning
+goa,Spice plantation tour,nature food,500,2.5,15.4080,74.0130,any
+goa,Scuba session at Grande Island,adventure nature,2000,4,15.3520,73.7780,morning
+goa,Chapora Fort,culture nature,0,1,15.6060,73.7360,evening
+goa,Panaji riverside promenade,relax food,0,1.5,15.5010,73.8200,evening
+manali,Solang Valley activities,adventure nature,1200,4,32.3166,77.1570,morning
+manali,Hadimba Temple,culture nature,0,1,32.2483,77.1810,any
+manali,Old Manali cafe walk,food relax,0,2,32.2540,77.1760,evening
+manali,Vashisht hot springs,relax culture,0,1.5,32.2660,77.1880,any
+manali,Jogini Falls hike,nature adventure,0,3,32.2750,77.1920,morning
+manali,Beas river rafting,adventure,800,2,32.1100,77.1500,any
+manali,Mall Road,shopping food,0,1.5,32.2432,77.1890,evening
+manali,Naggar Castle,culture,50,1.5,32.1130,77.1650,any
+manali,Van Vihar park,relax nature,50,1,32.2400,77.1900,any
+manali,Atal Tunnel and Sissu,nature adventure,0,5,32.4790,77.1240,morning
+manali,Himalayan Nyinmapa monastery,culture relax,0,0.75,32.2410,77.1910,any
+manali,Himachal culture museum,culture,50,1,32.2480,77.1800,any
+varanasi,Sunrise boat ride,relax culture,300,1.5,25.3070,83.0104,morning
+varanasi,Dashashwamedh Ganga aarti,culture,0,1.5,25.3072,83.0106,evening
+varanasi,Kashi Vishwanath Temple,culture,0,2,25.3109,83.0107,any
+varanasi,Assi Ghat,relax culture,0,1,25.2890,83.0067,evening
+varanasi,Sarnath ruins,culture,25,2,25.3811,83.0245,any
+varanasi,Sarnath Museum,culture,10,1,25.3763,83.0227,any
+varanasi,Ramnagar Fort,culture,75,1.5,25.2690,83.0230,any
+varanasi,Kachori Gali food walk,food,250,2,25.3115,83.0125,morning
+varanasi,Banarasi silk weavers visit,shopping culture,0,1.5,25.3240,82.9990,any
+varanasi,Vishwanath Gali shopping,shopping food,0,1.5,25.3100,83.0098,any
+varanasi,BHU campus and Bharat Kala Bhavan,culture relax,50,2,25.2677,82.9913,any
+varanasi,Ghat-to-ghat heritage walk,adventure culture,0,2,25.3000,83.0080,any
+munnar,Eravikulam National Park,nature adventure,200,3,10.1530,77.0530,morning
+munnar,Tea Museum,culture food,150,1.5,10.0950,77.0500,any
+munnar,Mattupetty Dam,nature relax,10,1.5,10.1060,77.1240,any
+munnar,Top Station viewpoint,nature,20,2,10.1220,77.2450,morning
+munnar,Attukad Waterfalls,nature,0,1,10.0500,77.0560,any
+munnar,Kolukkumalai sunrise jeep,adventure nature,1000,5,10.0730,77.2200,morning
+munnar,Echo Point,nature relax,10,0.75,10.1230,77.1640,any
+munnar,Tea estate walk,nature relax,0,1.5,10.0880,77.0650,any
+munnar,Kathakali evening show,culture,300,1.5,10.0720,77.0610,evening
+munnar,Munnar spice market,shopping food,0,1,10.0889,77.0595,evening
+munnar,Pothamedu viewpoint,nature relax,0,1,10.0640,77.0590,evening
+munnar,Ayurvedic massage,relax,1200,1.5,10.0800,77.0600,any
+rishikesh,Ganga rafting from Shivpuri,adventure nature,1000,3,30.1370,78.3900,morning
+rishikesh,Bungee at Mohan Chatti,adventure,3700,3,30.0600,78.4100,any
+rishikesh,Triveni Ghat aarti,culture,0,1.5,30.1030,78.2970,evening
+rishikesh,Ram Jhula and Swarg Ashram,culture relax,0,1.5,30.1230,78.3140,any
+rishikesh,Beatles Ashram,culture relax,150,1.5,30.1110,78.3130,any
+rishikesh,Neer Garh waterfall,nature adventure,50,2,30.1440,78.3330,any
+rishikesh,Drop-in yoga class,relax,300,1.5,30.1260,78.3260,morning
+rishikesh,Laxman Jhula cafes,food relax,0,2,30.1265,78.3300,evening
+rishikesh,Kunjapuri sunrise,nature adventure,0,3,30.1850,78.3100,morning
+rishikesh,Vashishta Gufa,culture nature,0,1.5,30.1600,78.4300,any
+rishikesh,Laxman Jhula market,shopping,0,1,30.1255,78.3290,any
+rishikesh,Rajaji forest safari,nature adventure,1200,3,30.0500,78.2400,morning
+udaipur,City Palace Udaipur,culture,300,2,24.5760,73.6835,morning
+udaipur,Lake Pichola boat ride,relax nature,500,1,24.5720,73.6790,evening
+udaipur,Jagdish Temple,culture,0,0.75,24.5796,73.6839,any
+udaipur,Saheliyon ki Bari,nature relax,10,1,24.6030,73.6860,any
+udaipur,Fateh Sagar Lake,relax nature,0,1.5,24.6010,73.6740,evening
+udaipur,Monsoon Palace,nature culture,180,2,24.5930,73.6390,evening
+udaipur,Bagore ki Haveli dance show,culture,100,1.5,24.5797,73.6822,evening
+udaipur,Hathi Pol bazaar,shopping,0,1.5,24.5880,73.6880,any
+udaipur,Rajasthani cooking class,food culture,1200,3,24.5790,73.6820,any
+udaipur,Shilpgram crafts village,shopping culture,50,1.5,24.6120,73.6480,any
+udaipur,Ropeway to Karni Mata,adventure nature,150,1,24.5710,73.6880,any
+udaipur,Badi Lake hill walk,adventure nature,0,2,24.6190,73.6200,morning
+mumbai,Gateway of India,culture,0,0.75,18.9220,72.8347,any
+mumbai,Elephanta Caves,culture adventure,300,4,18.9633,72.9315,morning
+mumbai,Marine Drive,relax nature,0,1.5,18.9440,72.8230,evening
+mumbai,CST heritage walk,culture,0,1,18.9398,72.8355,any
+mumbai,Colaba Causeway,shopping food,0,2,18.9170,72.8300,any
+mumbai,Mohammed Ali Road food walk,food,400,2,18.9600,72.8330,evening
+mumbai,Sanjay Gandhi park and Kanheri Caves,nature adventure,110,4,19.2060,72.9060,morning
+mumbai,CSMVS museum,culture,150,2,18.9269,72.8326,any
+mumbai,Juhu Beach street food,food relax,200,1.5,19.0980,72.8260,evening
+mumbai,Bandra art and Bandstand,culture relax,0,2,19.0440,72.8190,any
+mumbai,Crawford Market,shopping food,0,1.5,18.9474,72.8347,any
+mumbai,Haji Ali Dargah,culture,0,1,18.9827,72.8089,any
+hampi,Virupaksha Temple,culture,25,1.5,15.3350,76.4588,morning
+hampi,Vittala Temple and Stone Chariot,culture,40,2,15.3423,76.4750,morning
+hampi,Matanga Hill sunset,adventure nature,0,2,15.3320,76.4680,evening
+hampi,Lotus Mahal,culture,40,1,15.3200,76.4720,any
+hampi,Elephant Stables,culture,0,0.75,15.3210,76.4740,any
+hampi,Tungabhadra coracle ride,adventure relax,300,1,15.3440,76.4710,any
+hampi,Hippie Island cafes,food relax,50,2,15.3400,76.4560,any
+hampi,Anjanadri Hill climb,adventure culture,0,2,15.3520,76.4720,morning
+hampi,Hemakuta Hill,nature culture,0,1,15.3330,76.4580,evening
+hampi,Hampi Bazaar,shopping food,0,1,15.3355,76.4610,any
+hampi,Bouldering session,adventure,700,2.5,15.3450,76.4600,morning
+hampi,Sanapur Lake,nature relax,0,1.5,15.3670,76.4400,any
+darjeeling,Tiger Hill sunrise,nature adventure,50,2.5,26.9960,88.2860,morning
+darjeeling,Toy train joyride,culture relax,1000,2,27.0370,88.2630,any
+darjeeling,Batasia Loop,nature culture,50,0.75,27.0160,88.2500,any
+darjeeling,Himalayan Mountaineering Institute and zoo,adventure nature,110,2.5,27.0590,88.2540,any
+darjeeling,Happy Valley tea estate,food nature,100,1.5,27.0520,88.2590,any
+darjeeling,Japanese Peace Pagoda,culture relax,0,1,27.0260,88.2600,any
+darjeeling,Mall Road and Chowrasta,shopping relax,0,1.5,27.0440,88.2670,evening
+darjeeling,Ghoom Monastery,culture,20,1,27.0110,88.2450,any
+darjeeling,Rock Garden,nature,20,1.5,27.0100,88.2380,any
+darjeeling,Ropeway over tea gardens,adventure nature,250,1.5,27.0610,88.2560,any
+darjeeling,Momo and thukpa food crawl,food,350,1.5,27.0420,88.2650,evening
+darjeeling,Tea tasting at Nathmulls,food shopping,150,1,27.0430,88.2660,any

@@ -1,0 +1,21 @@
+{
+  "data": "simulated",
+  "train_rows": 4500,
+  "test_rows": 1500,
+  "model_mae_inr": 9450,
+  "baseline_mae_inr": 30321,
+  "model_mape_pct": 10.1,
+  "baseline_mape_pct": 33.2,
+  "range_80pct": [
+    0.86,
+    1.193
+  ],
+  "adaptation_error_pct_by_trips_logged": [
+    13.3,
+    9.0,
+    7.6,
+    7.0,
+    7.3,
+    6.8
+  ]
+}
